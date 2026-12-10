@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Myanmar", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Myanmar", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #e2e8f4;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-mm-thin {
+  font-family: "Noto Sans Myanmar", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 200;
+}
+
+/* Luminous Sky-Blue & Purple Neon Canvas — Deeper Cool Backdrop for Crisp Card Pop */
+.neon-light-canvas {
+  background-color: #e3e9f5;
+  background-image:
+    radial-gradient(62% 45% at 10% 0%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 68%),
+    radial-gradient(56% 42% at 90% 4%, rgba(168, 85, 247, 0.2) 0%, rgba(168, 85, 247, 0) 66%),
+    radial-gradient(50% 40% at 50% 55%, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0) 70%);
+}
+
+/* Tactile 3D Sky-Blue to Purple Neon Glow Primary Button */
+.btn-neon-3d {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 52%, #9333ea 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 4px 0 #4338ca,
+    0 8px 20px -4px rgba(14, 165, 233, 0.42),
+    0 4px 16px -2px rgba(147, 51, 234, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.btn-neon-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-neon-3d:hover {
+  transform: translateY(-2.5px) scale(1.015);
+  box-shadow:
+    0 6px 0 #3730a3,
+    0 14px 30px -4px rgba(56, 189, 248, 0.58),
+    0 10px 26px -2px rgba(168, 85, 247, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  filter: brightness(1.05);
+}
+
+.btn-neon-3d:hover::before {
+  transform: translateX(130%);
+}
+
+.btn-neon-3d:active {
+  transform: translateY(2px) scale(0.99);
+  box-shadow:
+    0 1.5px 0 #3730a3,
+    0 4px 12px -2px rgba(14, 165, 233, 0.4),
+    0 2px 10px -2px rgba(147, 51, 234, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-neon-3d:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 3px;
+}
+
+/* Tactile 3D Luminous Outline Button (Secondary CTA) */
+.btn-neon-outline {
+  position: relative;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid rgba(99, 102, 241, 0.32);
+  box-shadow:
+    0 3px 0 rgba(129, 140, 248, 0.32),
+    0 6px 14px -4px rgba(56, 189, 248, 0.16);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.btn-neon-outline:hover {
+  transform: translateY(-2px);
+  color: #4f46e5;
+  border-color: rgba(56, 189, 248, 0.78);
+  box-shadow:
+    0 5px 0 rgba(99, 102, 241, 0.36),
+    0 12px 24px -6px rgba(56, 189, 248, 0.38),
+    0 6px 18px -4px rgba(168, 85, 247, 0.3);
+}
+
+.btn-neon-outline:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    0 1px 0 rgba(99, 102, 241, 0.3),
+    0 3px 8px -2px rgba(56, 189, 248, 0.22);
+}
+
+.btn-neon-outline:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
+}
+
+/* Compact 3D Neon Button for Cards & Variant Selectors */
+.btn-neon-chip {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 2px 0 #cbd5e1;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-neon-chip:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow:
+    0 4px 0 rgba(99, 102, 241, 0.25),
+    0 8px 18px -6px rgba(56, 189, 248, 0.32),
+    0 4px 12px -4px rgba(168, 85, 247, 0.22);
+}
+
+.btn-neon-chip:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(99, 102, 241, 0.25);
+}
+
+.btn-neon-chip-active {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.9) 0%, rgba(237, 233, 254, 0.92) 100%);
+  border-color: #6366f1;
+  color: #312e81;
+  box-shadow:
+    0 3px 0 rgba(99, 102, 241, 0.45),
+    0 8px 20px -6px rgba(14, 165, 233, 0.38),
+    0 4px 14px -4px rgba(168, 85, 247, 0.32);
+}
+
+/* Uniform 3D Neon Card Surface */
+.neon-card {
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  box-shadow:
+    0 6px 18px -6px rgba(15, 23, 42, 0.12),
+    0 2px 6px -2px rgba(79, 70, 229, 0.07);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.neon-card:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow:
+    0 18px 34px -10px rgba(14, 165, 233, 0.3),
+    0 12px 26px -10px rgba(168, 85, 247, 0.26),
+    0 0 0 1px rgba(56, 189, 248, 0.28);
+}
+
+/* Luminous Sky-Purple Text Gradient */
+.text-neon-gradient {
+  background: linear-gradient(135deg, #0284c7 0%, #4f46e5 52%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Balanced headlines */
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Hide horizontal scrollbar cleanly on mobile filter strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth GPU-composited Orbit & Mobile Right-to-Left Marquee Animations */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-orbit-inner {
+  animation: orbit-cw 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-inner-counter {
+  animation: orbit-ccw 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-outer {
+  animation: orbit-ccw 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-outer-counter {
+  animation: orbit-cw 36s linear infinite;
+  will-change: transform;
+}
+
+.orbit-pause-zone:hover .animate-orbit-inner,
+.orbit-pause-zone:hover .animate-orbit-inner-counter,
+.orbit-pause-zone:hover .animate-orbit-outer,
+.orbit-pause-zone:hover .animate-orbit-outer-counter {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.animate-marquee-rtl-fast {
+  animation: marquee-rtl 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-rtl-slow {
+  animation: marquee-rtl 24s linear infinite;
+  will-change: transform;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .btn-neon-3d,
+  .btn-neon-3d::before,
+  .btn-neon-outline,
+  .btn-neon-chip,
+  .neon-card {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .animate-orbit-inner,
+  .animate-orbit-inner-counter,
+  .animate-orbit-outer,
+  .animate-orbit-outer-counter,
+  .animate-marquee-rtl-fast,
+  .animate-marquee-rtl-slow {
+    animation: none !important;
+  }
+}

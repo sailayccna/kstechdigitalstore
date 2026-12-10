@@ -1,0 +1,6 @@
+{
+  "name": "NovaKey Digital Store",
+  "description": "Official software licenses, AI creative tools, retouching plugins, direct downloads, and creator guides with instant delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
