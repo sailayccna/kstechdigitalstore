@@ -1,5 +1,5 @@
 import React from 'react';
-import { KeyRound, ShoppingBag } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import type { SectionTab } from '../data/catalog';
 
 interface NavbarProps {
@@ -30,8 +30,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => onSelectTab('products')}
           className="flex items-center gap-2 text-base sm:text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-500 focus-visible:outline-offset-4 rounded-lg"
         >
-          <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-[0_4px_12px_-2px_rgba(99,102,241,0.55)]">
-            <KeyRound className="w-4 h-4" strokeWidth={2.2} />
+          <span className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center shrink-0 shadow-[0_4px_12px_-2px_rgba(99,102,241,0.45)]">
+            <img
+              src="/assets/aistudio/Gemini_Generated_Image_1lbkfn1lbkfn1lbk_7561ffa1.png"
+              alt="KS Tech Digital Store Logo"
+              className="w-full h-full object-cover scale-[1.15]"
+            />
           </span>
           <span className="font-display">
             KS <span className="text-neon-gradient">Tech</span>

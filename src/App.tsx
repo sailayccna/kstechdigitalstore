@@ -658,12 +658,12 @@ export default function App() {
             </div>
             <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
               Trusted Myanmar digital software &amp; AI license storefront. Official
-              activations, clean installers, and daily support from our Yangon team.
+              activations, clean installers, and daily support.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <div className="text-xs font-bold text-slate-900 mb-3">Navigation</div>
+            <div className="text-sm sm:text-base font-bold text-slate-900 mb-3">Navigation</div>
             <ul className="space-y-2 text-xs sm:text-sm text-slate-600">
               <li>
                 <button
@@ -696,9 +696,8 @@ export default function App() {
           </div>
 
           <div className="md:col-span-4">
-            <div className="text-xs font-bold text-slate-900 mb-3">Store &amp; Support</div>
+            <div className="text-sm sm:text-base font-bold text-slate-900 mb-3">Support</div>
             <div className="space-y-1.5 text-xs sm:text-sm text-slate-600">
-              <div>Sanchaung Township, Yangon, Myanmar</div>
               <div>Daily Support: 9:00 AM – 10:00 PM (MMT)</div>
               <div>Payments: KBZPay · WavePay · AYA Pay · Banking</div>
             </div>
