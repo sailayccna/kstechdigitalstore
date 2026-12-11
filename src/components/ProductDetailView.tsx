@@ -43,10 +43,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   const activeVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? product.variants[0];
-  const savings =
-    activeVariant.originalPrice && activeVariant.originalPrice > activeVariant.price
-      ? activeVariant.originalPrice - activeVariant.price
-      : 0;
 
   const totalPrice = activeVariant.price * quantity;
 
@@ -105,20 +101,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </h1>
 
             {/* Price Display */}
-            <div className="mt-4 pb-5 border-b border-slate-100 flex flex-wrap items-baseline gap-3">
+            <div className="mt-4 pb-5 border-b border-slate-100 flex items-baseline">
               <span className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-black">
                 {formatMMK(activeVariant.price)}
               </span>
-              {activeVariant.originalPrice && (
-                <span className="font-mono tabular-nums text-base text-slate-400 line-through">
-                  {formatMMK(activeVariant.originalPrice)}
-                </span>
-              )}
-              {savings > 0 && (
-                <span className="text-xs font-semibold text-indigo-700">
-                  Save {formatMMK(savings)}
-                </span>
-              )}
             </div>
 
             {/* Optional Plan Choice Selector (Shown Only for Multi-Plan Products) */}
