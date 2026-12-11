@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, KeyRound, Search, X } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import {
   BLOG_CATEGORIES,
   BLOGS,
@@ -650,7 +650,7 @@ export default function App() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
               <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-500 via-indigo-500 to-purple-600 text-white flex items-center justify-center">
-                <KeyRound className="w-3.5 h-3.5" />
+                <span className="text-[11px] font-extrabold tracking-tight leading-none">KS</span>
               </span>
               <span className="font-display">
                 KS <span className="text-neon-gradient">Tech</span> Digital Store

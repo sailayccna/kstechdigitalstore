@@ -95,6 +95,11 @@ export interface BlogPost {
   excerpt: string;
   visual: VisualArtwork;
   sections: BlogSection[];
+  externalLink?: {
+    label: string;
+    url: string;
+    description?: string;
+  };
   keyTakeaways: string[];
 }
 
@@ -145,6 +150,7 @@ const IMG_STORAGE_GADGET = '/src/assets/images/product_storage_gadget_1796791870
 const IMG_BLOG_WORKSPACE = '/src/assets/images/blog_creator_workspace_1796791869931.jpg';
 const IMG_BLOG_WIN_HOME_VS_PRO = '/assets/aistudio/windows-11-home-vs-windows-11-pro-768x357_ee88a45b.webp';
 const IMG_BLOG_WIN10_HOME_TO_PRO = '/assets/aistudio/windows-10-home-pro-upgrade-home-930x620_a92ac927.webp';
+const IMG_BLOG_LEARNTYPE_MM = '/assets/aistudio/myanmartyping_76309e5b.png';
 const IMG_DL_KEYMAGIC_3 = '/assets/aistudio/Screenshot-2026-08-22-at-11.11.12-AM-1536x914_9b053c82.png';
 const IMG_DL_OFFICE_SUITE = '/assets/aistudio/Gemini_Generated_Image_w8c7vw8c7vw8c7vw_1214a2ce.jpeg';
 
@@ -2829,6 +2835,70 @@ export const DOWNLOADS: DownloadItem[] = [
 ];
 
 export const BLOGS: BlogPost[] = [
+  {
+    id: 'blog-learntype-myanmar-typing-practice',
+    slug: 'learntype-myanmar-online-typing-practice',
+    title: 'လက်ကွက် လေ့ကျင့်မယ့်သူတွေ',
+    category: 'Tech Tips',
+    author: 'KS Tech Team',
+    authorRole: 'License & Tech Advisor',
+    publishedAt: 'Dec 11, 2026',
+    readTime: '4 min read',
+    excerpt:
+      'ကွန်ပျူတာလက်ကွက် လေ့ကျင့်မယ့်သူတွေ အရင်လိုမျိုး ဆော့ဖ်ဝဲတွေ သွင်းစရာ မလိုတော့ပါဘူး။ ဒီ Website ကနေပြီးတော့ မြန်မာစာ (Unicode) လက်ကွက်အပြင် English, Japanese, Korean လက်ကွက်တွေကိုပါ Level အလိုက် Interactive Lessons တွေ၊ Typing Game တွေနဲ့ အခမဲ့ အလွယ်တကူ လေ့ကျင့်လို့ရပါပြီ။',
+    visual: {
+      image: IMG_BLOG_LEARNTYPE_MM,
+      imageFit: 'cover',
+      monogram: 'MM',
+      tagline: 'Myanmar Typing Practice',
+      palette: 'cyan',
+      iconKey: 'book',
+    },
+    sections: [
+      {
+        heading: 'ဆော့ဖ်ဝဲ သွင်းစရာမလိုဘဲ Browser ကနေ တိုက်ရိုက်လေ့ကျင့်နိုင်ခြင်း',
+        body: `ကွန်ပျူတာလက်ကွက်လေ့ကျင့်မယ့်သူတွေ အရင်လိုမျိုး Typing ဆော့ဖ်ဝဲတွေကို လိုက်ရှာပြီး ဒေါင်းလုဒ်ဆွဲ သွင်းစရာ မလိုတော့ပါဘူး။ အရင်ကဆိုရင် Windows မှာပဲ သုံးလို့ရတဲ့ ဆော့ဖ်ဝဲအဟောင်းတွေ၊ Font မကိုက်တာတွေနဲ့ ကြုံတွေ့ရတတ်ပေမယ့် အခုတော့ Browser တစ်ခုရှိရုံနဲ့ Windows, MacBook နဲ့ Linux ဘယ်ကွန်ပျူတာမှာမဆို အင်တာနက်ဖွင့်ပြီး ချက်ချင်း ဝင်ရောက်လေ့ကျင့်လို့ရနေပါပြီ။
+
+ဒီ Website (LearnType Myanmar) ကနေပြီးတော့ မြန်မာစာ Unicode လက်ကွက်ကို စနစ်တကျ မှတ်မိလွယ်အောင်နဲ့ လက်ချောင်းနေရာချထားမှု မှန်ကန်အောင် အလွယ်တကူ လေ့ကျင့်လို့ရပါတယ်။`,
+      },
+      {
+        heading: 'မြန်မာအပြင် English, Japanese, Korean လက်ကွက် (၄) မျိုးလုံး ပါဝင်ခြင်း',
+        body: `သူက မြန်မာစာလက်ကွက် တစ်မျိုးတည်းတင်မဟုတ်ဘဲ English, Japanese နဲ့ Korean လက်ကွက်တွေကိုပါ တစ်နေရာတည်းမှာ ပြောင်းလဲလေ့ကျင့်လို့ရမှာ ဖြစ်ပါတယ်။
+
+ရုံးဝန်ထမ်းတွေ၊ ကျောင်းသား/ကျောင်းသူတွေ၊ Data Entry လုပ်ကိုင်သူတွေနဲ့ ဂျပန်စာ၊ ကိုရီးယားစာ၊ အင်္ဂလိပ်စာ လေ့လာနေသူတွေအတွက် ဘာသာစကားအလိုက် လက်ကွက်မြန်နှုန်းနဲ့ တိကျမှုကို တိုးတက်စေဖို့ အလွန်ပဲ အသုံးဝင်ပါတယ်။`,
+      },
+      {
+        heading: 'Beginner, Intermediate, Advanced Level များနှင့် Typing Speed Test',
+        body: `လက်ကွက် စတင်လေ့လာသူဖြစ်စေ၊ အခြေခံတတ်ပြီးသားဖြစ်စေ မိမိနဲ့ကိုက်ညီတဲ့ Beginner, Intermediate, Advanced စတဲ့ Level တွေကို ရွေးချယ်လေ့ကျင့်နိုင်ပါတယ်။
+
+• Beginner — လက်ချောင်းနေရာချထားမှုနှင့် အခြေခံအက္ခရာများကို Muscle Memory စွဲမြဲအောင် Interactive Lessons များဖြင့် စတင်လေ့ကျင့်နိုင်ခြင်း
+• Intermediate — စကားလုံးများနှင့် ဝါကျတိုများကို မမှားဘဲ ချောမွေ့စွာ ရိုက်နိုင်အောင် လေ့ကျင့်နိုင်ခြင်း
+• Advanced & Speed Test — မိမိရဲ့ စာရိုက်မြန်နှုန်း (WPM) နှင့် မှန်ကန်မှုရာခိုင်နှုန်း (Accuracy) ကို နေ့စဉ် Daily Practice Challenge များဖြင့် စစ်ဆေးတိုင်းတာနိုင်ခြင်း`,
+      },
+      {
+        heading: 'Game တွေ ဆော့ရင်းနဲ့လည်း Typing လေ့ကျင့်လို့ရခြင်း',
+        body: `လက်ကွက်လေ့ကျင့်တဲ့အခါ စာသားတွေချည်းပဲ ထပ်တလဲလဲ ရိုက်နေရရင် ငြီးငွေ့လွယ်တတ်ပါတယ်။ ဒီ Website မှာတော့ Game တွေ ဆော့ရင်းနဲ့လည်း Typing လေ့ကျင့်လို့ ရတာကြောင့် ပျင်းစရာမကောင်းဘဲ ပျော်ပျော်ရွှင်ရွှင်နဲ့ စာရိုက်မြန်နှုန်း ပိုကောင်းလာစေမှာ ဖြစ်ပါတယ်။
+
+တစ်နေ့ကို ၁၀ မိနစ်၊ ၁၅ မိနစ်လောက် ပုံမှန်လေ့ကျင့်ပေးရုံနဲ့ Keyboard ကို မကြည့်ဘဲ ကျွမ်းကျွမ်းကျင်ကျင် မြန်မြန်ဆန်ဆန် ရိုက်နိုင်လာမှာ သေချာပါတယ်။`,
+      },
+      {
+        heading: 'အောက်က လင့်မှာ ဝင်ကြည့်ပြီး စတင်လေ့ကျင့်လိုက်ပါ',
+        body: `အခုပဲ အောက်ပါ Website လင့်ခ်ကို နှိပ်ပြီး မိမိလေ့ကျင့်ချင်တဲ့ ဘာသာစကားနဲ့ Level ကို ရွေးချယ်ကာ အခမဲ့ စတင်လေ့ကျင့်နိုင်ပါပြီ။
+
+Website Link: https://learntypemm.com/en`,
+      },
+    ],
+    externalLink: {
+      label: 'LearnType Myanmar ဝဘ်ဆိုဒ်သို့ ဝင်ရောက်ရန်',
+      url: 'https://learntypemm.com/en',
+      description: 'အောက်က လင့်မှာ ဝင်ကြည့်ပြီး ဆော့ဖ်ဝဲသွင်းစရာမလိုဘဲ ချက်ချင်း Typing လေ့ကျင့်နိုင်ပါတယ်။',
+    },
+    keyTakeaways: [
+      'ဆော့ဖ်ဝဲ သွင်းစရာမလိုဘဲ Browser ကနေ Windows, Mac, Linux အားလုံးမှာ အခမဲ့ လေ့ကျင့်နိုင်သည်။',
+      'မြန်မာစာ (Unicode) အပြင် English, Japanese နှင့် Korean လက်ကွက် (၄) မျိုးလုံး ပါဝင်သည်။',
+      'Beginner, Intermediate, Advanced Level များအပြင် Speed Test နှင့် Typing Game များ ဆော့ရင်း လေ့ကျင့်နိုင်သည်။',
+    ],
+  },
   {
     id: 'blog-windows-10-home-to-pro',
     slug: 'how-to-upgrade-windows-10-home-to-pro-officially',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ExternalLink } from 'lucide-react';
 import type { BlogPost } from '../data/catalog';
 import { MediaCover } from './MediaCover';
 import { BlogCard } from './UniformCards';
@@ -84,6 +84,33 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
               </section>
             ))}
           </div>
+
+          {post.externalLink && (
+            <div className="mt-8 rounded-2xl bg-gradient-to-r from-sky-50 via-indigo-50/80 to-purple-50 border border-indigo-200/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="min-w-0">
+                <div className="text-sm sm:text-base font-bold text-slate-900">
+                  {post.externalLink.label}
+                </div>
+                {post.externalLink.description && (
+                  <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {post.externalLink.description}
+                  </p>
+                )}
+                <div className="mt-1.5 text-xs font-mono text-indigo-700 break-all">
+                  {post.externalLink.url}
+                </div>
+              </div>
+              <a
+                href={post.externalLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-neon-3d inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0"
+              >
+                <span>Open Website</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+            </div>
+          )}
 
           {/* Key Takeaways */}
           <div className="mt-10 rounded-2xl bg-gradient-to-br from-sky-50/90 via-indigo-50/60 to-purple-50/80 border border-indigo-100 p-5 sm:p-6">
