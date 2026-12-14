@@ -47,17 +47,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/40 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-white/65 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label="Shopping cart"
     >
       <div className="flex-1" onClick={onClose} />
-      <div className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-slate-200">
+      <div className="w-full max-w-md liquid-glass-popover h-full flex flex-col border-y-0 border-r-0">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-indigo-600" />
+            <ShoppingBag className="w-5 h-5 text-blue-600" />
             <h2 className="font-display text-lg font-bold text-slate-900">Your Cart</h2>
           </div>
           <button
@@ -74,7 +74,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-5 space-y-3.5">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-              <div className="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-3">
+              <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center mb-3">
                 <ShoppingBag className="w-6 h-6" />
               </div>
               <div className="font-display text-base font-bold text-slate-900">
@@ -88,9 +88,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             items.map((item) => (
               <div
                 key={item.key}
-                className="flex gap-3.5 p-3 rounded-2xl bg-slate-50/75 border border-slate-200/75"
+                className="flex gap-3.5 p-3 rounded-2xl bg-[#f8fafc] border border-slate-200/80"
               >
-                <div className="w-20 aspect-[4/3] rounded-xl overflow-hidden shrink-0 border border-slate-200/70">
+                <div className="w-20 aspect-[4/3] rounded-xl overflow-hidden shrink-0 border border-slate-200/80 bg-white">
                   <MediaCover visual={item.product.visual} alt={item.product.name} />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -116,23 +116,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         type="button"
                         aria-label="Decrease item quantity"
                         onClick={() => onUpdateQty(item.key, -1)}
-                        className="w-7 h-7 flex items-center justify-center text-slate-600 hover:text-indigo-700 cursor-pointer"
+                        className="w-7 h-7 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="w-7 text-center font-mono text-xs font-bold tabular-nums">
+                      <span className="w-7 text-center font-mono text-xs font-bold tabular-nums text-slate-900">
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         aria-label="Increase item quantity"
                         onClick={() => onUpdateQty(item.key, 1)}
-                        className="w-7 h-7 flex items-center justify-center text-slate-600 hover:text-indigo-700 cursor-pointer"
+                        className="w-7 h-7 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <span className="font-mono tabular-nums text-sm font-bold text-black">
+                    <span className="font-price text-sm text-slate-900">
                       {formatMMK(item.variant.price * item.quantity)}
                     </span>
                   </div>
@@ -144,10 +144,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="p-5 border-t border-slate-100 bg-slate-50/70 space-y-3.5">
+          <div className="p-5 border-t border-slate-200/80 bg-[#f8fafc] space-y-3.5">
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-600 font-medium">Estimated Total</span>
-              <span className="font-mono tabular-nums text-xl font-extrabold text-black">
+              <span className="font-price text-xl text-slate-900">
                 {formatMMK(subtotal)}
               </span>
             </div>
@@ -665,13 +665,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/65 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label="Order checkout"
     >
-      <div className="w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-[0_24px_60px_-20px_rgba(79,70,229,0.38)] overflow-hidden max-h-[90vh] flex flex-col">
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div className="w-full max-w-lg rounded-3xl liquid-glass-popover overflow-hidden max-h-[90vh] flex flex-col">
+        <div className="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
           <h2 className="font-display text-lg font-bold text-slate-900">
             {step === 'form'
               ? 'Express Order Checkout'
@@ -693,10 +693,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           {step === 'check' && confirmedOrderId ? (
             <div className="space-y-4 py-1">
               <div className="text-center">
-                <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-purple-600 text-white flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center shadow-md">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <div className="font-mono text-xs font-semibold text-indigo-600 mt-3">
+                <div className="font-mono text-xs font-semibold text-blue-600 mt-3">
                   Order #{confirmedOrderId}
                 </div>
                 <h3 className="font-display text-xl font-bold text-slate-900 mt-1">
@@ -708,7 +708,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
 
               {/* Customer & Payment Verification Box */}
-              <div className="rounded-2xl bg-slate-50 border border-slate-200/85 p-4 space-y-3 text-xs sm:text-sm">
+              <div className="rounded-2xl bg-[#f8fafc] border border-slate-200/80 p-4 space-y-3 text-xs sm:text-sm">
                 <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">
                   <span className="text-slate-500">Name</span>
                   <span className="font-semibold text-slate-900">{customerName}</span>
@@ -737,7 +737,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           {item.variant.label} × {item.quantity}
                         </div>
                       </div>
-                      <span className="font-mono tabular-nums font-bold text-black shrink-0">
+                      <span className="font-price shrink-0 text-slate-900">
                         {formatMMK(item.variant.price * item.quantity)}
                       </span>
                     </div>
@@ -746,7 +746,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
                 <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-sm">
                   <span className="font-bold text-slate-900">Total Amount</span>
-                  <span className="font-mono tabular-nums text-lg font-extrabold text-black">
+                  <span className="font-price text-lg text-slate-900">
                     {formatMMK(total)}
                   </span>
                 </div>
@@ -783,7 +783,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           ) : step === 'payment' && confirmedOrderId ? (
             <div className="space-y-4 py-1 text-center">
               {/* Selected Payment Header */}
-              <div className="flex items-center justify-between rounded-2xl bg-sky-50/70 border border-sky-100 px-4 py-3">
+              <div className="flex items-center justify-between rounded-2xl bg-[#f8fafc] border border-slate-200/80 px-4 py-3">
                 <div className="flex items-center gap-2.5">
                   <PaymentBrandIcon id={selectedPayment.id} size="sm" />
                   <div className="text-left">
@@ -793,19 +793,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
                 <div className="text-right">
                   <div className="text-[11px] text-slate-500">Amount</div>
-                  <div className="font-mono tabular-nums text-base sm:text-lg font-extrabold text-black">
+                  <div className="font-price text-base sm:text-lg text-slate-900">
                     {formatMMK(total)}
                   </div>
                 </div>
               </div>
 
               {/* Sample QR Code Box */}
-              <div className="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-[0_12px_30px_-18px_rgba(15,23,42,0.22)] flex flex-col items-center">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg mb-3">
+              <div className="rounded-2xl bg-[#f8fafc] border border-slate-200/80 p-5 flex flex-col items-center">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-lg mb-3">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   {selectedPayment.label} Scan QR (Sample)
                 </div>
-                <div className="p-3 rounded-2xl bg-white border-2 border-slate-100 shadow-inner">
+                <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
                   <SamplePaymentQrCode accent={selectedPayment.qrAccent} />
                 </div>
               </div>
@@ -814,17 +814,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyPaymentNumber}
-                className="w-full rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-sky-50/90 via-indigo-50/70 to-purple-50/80 px-4 py-3.5 flex items-center justify-between gap-3 hover:border-indigo-400 transition-colors cursor-pointer"
+                className="w-full rounded-2xl border border-slate-200 bg-[#f8fafc] hover:bg-blue-50/50 hover:border-blue-300 px-4 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer"
               >
                 <div className="text-left">
-                  <div className="text-[11px] sm:text-xs font-semibold text-slate-700">
+                  <div className="text-[11px] sm:text-xs font-semibold text-slate-600">
                     {selectedPayment.label} အကောင့်ပိုင်ရှင်အမည် - U Sai Aung Myint
                   </div>
                   <div className="font-mono tabular-nums text-lg font-extrabold text-slate-900 tracking-wide mt-0.5">
                     {PAYMENT_NUMBER}
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-xs font-bold text-indigo-700 shadow-xs shrink-0">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shrink-0 shadow-2xs">
                   {copiedPayNum ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -840,14 +840,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </button>
 
               {/* Viber Receipt Instructions */}
-              <div className="rounded-2xl bg-purple-50/75 border border-purple-200/80 p-4 space-y-2.5">
-                <p className="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
+              <div className="rounded-2xl bg-indigo-50/60 border border-indigo-200/80 p-4 space-y-2.5">
+                <p className="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
                   ငွေလွှဲပြီးပါက အောက်ပါ Viber No. သို့ ပို့ပေးပါ
                 </p>
                 <button
                   type="button"
                   onClick={handleCopyViberNumber}
-                  className="w-full rounded-xl bg-white border border-purple-200 px-3.5 py-2.5 flex items-center justify-between gap-3 hover:border-purple-400 transition-colors cursor-pointer"
+                  className="w-full rounded-xl bg-white border border-indigo-200/80 px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-indigo-50/40 transition-colors cursor-pointer shadow-2xs"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <ViberBrandIcon className="w-7 h-7 shrink-0" />
@@ -855,7 +855,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       {PAYMENT_NUMBER}
                     </span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-purple-700">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-700">
                     {copiedViberNum ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -874,7 +874,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={() => setStep('check')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-sky-600 transition-colors cursor-pointer pt-1"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer pt-1"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back to Order Check
@@ -883,20 +883,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Item Summary */}
-              <div className="rounded-2xl bg-sky-50/60 border border-sky-100 p-3.5 space-y-2">
+              <div className="rounded-2xl bg-[#f8fafc] border border-slate-200/80 p-3.5 space-y-2">
                 {items.map((item) => (
                   <div key={item.key} className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-slate-700 font-medium truncate">
+                    <span className="text-slate-600 font-medium truncate">
                       {item.product.name} ({item.variant.label}) × {item.quantity}
                     </span>
-                    <span className="font-mono tabular-nums font-bold text-black shrink-0">
+                    <span className="font-price text-slate-900 shrink-0">
                       {formatMMK(item.variant.price * item.quantity)}
                     </span>
                   </div>
                 ))}
-                <div className="pt-2 border-t border-sky-200/70 flex items-center justify-between text-sm">
+                <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-sm">
                   <span className="font-semibold text-slate-900">Total Payable</span>
-                  <span className="font-mono tabular-nums font-extrabold text-black">
+                  <span className="font-price text-slate-900">
                     {formatMMK(total)}
                   </span>
                 </div>
@@ -915,7 +915,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="e.g. Ko Sai"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-sky-200"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
 
@@ -930,7 +930,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. 09-xxx-xxx-xxx"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-sky-200"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
               </div>
@@ -948,13 +948,21 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         key={pm.id}
                         type="button"
                         onClick={() => setPaymentMethod(pm.id)}
-                        className={`text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 cursor-pointer ${
-                          selected ? 'btn-neon-chip btn-neon-chip-active' : 'btn-neon-chip'
+                        className={`text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 cursor-pointer transition-all ${
+                          selected
+                            ? 'bg-blue-50 border border-blue-500 ring-2 ring-blue-500/15 shadow-xs'
+                            : 'bg-[#f8fafc] border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40'
                         }`}
                       >
                         <PaymentBrandIcon id={pm.id} size="md" />
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-slate-900 truncate">{pm.label}</div>
+                          <div
+                            className={`text-xs font-bold truncate ${
+                              selected ? 'text-blue-700' : 'text-slate-900'
+                            }`}
+                          >
+                            {pm.label}
+                          </div>
                           <div className="text-[11px] text-slate-500 truncate">{pm.note}</div>
                         </div>
                       </button>

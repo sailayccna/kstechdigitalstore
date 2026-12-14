@@ -30,52 +30,52 @@ const PALETTE_STYLES: Record<
   { bg: string; orbA: string; orbB: string; ring: string; ink: string; accent: string }
 > = {
   sky: {
-    bg: 'from-[#EFF8FF] via-[#F5F9FF] to-[#EEF2FF]',
-    orbA: 'bg-sky-300/45',
-    orbB: 'bg-violet-300/35',
-    ring: 'border-sky-300/70',
-    ink: 'text-sky-900',
-    accent: 'from-sky-500 to-indigo-600',
+    bg: 'from-[#f0f7ff] via-[#f8fbff] to-[#eef2ff]',
+    orbA: 'bg-sky-200/60',
+    orbB: 'bg-blue-200/45',
+    ring: 'border-sky-200/80',
+    ink: 'text-slate-900',
+    accent: 'from-blue-600 to-sky-500',
   },
   violet: {
-    bg: 'from-[#F5F3FF] via-[#FAF7FF] to-[#EFF8FF]',
-    orbA: 'bg-purple-300/45',
-    orbB: 'bg-sky-300/35',
-    ring: 'border-violet-300/70',
-    ink: 'text-violet-950',
-    accent: 'from-violet-500 to-purple-600',
+    bg: 'from-[#f5f3ff] via-[#faf8ff] to-[#eef6ff]',
+    orbA: 'bg-violet-200/55',
+    orbB: 'bg-sky-200/45',
+    ring: 'border-violet-200/80',
+    ink: 'text-slate-900',
+    accent: 'from-indigo-600 to-violet-500',
   },
   indigo: {
-    bg: 'from-[#EEF2FF] via-[#F6F8FF] to-[#F3E8FF]',
-    orbA: 'bg-indigo-300/40',
-    orbB: 'bg-sky-300/40',
-    ring: 'border-indigo-300/70',
-    ink: 'text-indigo-950',
-    accent: 'from-sky-500 via-indigo-500 to-purple-600',
+    bg: 'from-[#eef4ff] via-[#f8faff] to-[#f3f0ff]',
+    orbA: 'bg-indigo-200/55',
+    orbB: 'bg-sky-200/45',
+    ring: 'border-indigo-200/80',
+    ink: 'text-slate-900',
+    accent: 'from-blue-600 via-indigo-600 to-sky-500',
   },
   cyan: {
-    bg: 'from-[#ECFEFF] via-[#F2FAFF] to-[#EEF2FF]',
-    orbA: 'bg-cyan-300/45',
-    orbB: 'bg-indigo-300/35',
-    ring: 'border-cyan-300/70',
-    ink: 'text-cyan-950',
-    accent: 'from-cyan-500 to-indigo-600',
+    bg: 'from-[#ecfeff] via-[#f5fcff] to-[#eff6ff]',
+    orbA: 'bg-cyan-200/55',
+    orbB: 'bg-blue-200/45',
+    ring: 'border-cyan-200/80',
+    ink: 'text-slate-900',
+    accent: 'from-cyan-600 to-blue-600',
   },
   lavender: {
-    bg: 'from-[#F3E8FF] via-[#F8F5FF] to-[#E0F2FE]',
-    orbA: 'bg-fuchsia-300/35',
-    orbB: 'bg-sky-300/40',
-    ring: 'border-purple-300/70',
-    ink: 'text-purple-950',
-    accent: 'from-purple-500 to-sky-500',
+    bg: 'from-[#f8f5ff] via-[#fcfbff] to-[#f0f7ff]',
+    orbA: 'bg-purple-200/50',
+    orbB: 'bg-sky-200/45',
+    ring: 'border-purple-200/80',
+    ink: 'text-slate-900',
+    accent: 'from-indigo-500 to-sky-500',
   },
   cobalt: {
-    bg: 'from-[#EFF6FF] via-[#F5F7FF] to-[#F5F3FF]',
-    orbA: 'bg-blue-300/40',
-    orbB: 'bg-purple-300/35',
-    ring: 'border-blue-300/70',
-    ink: 'text-blue-950',
-    accent: 'from-blue-500 to-violet-600',
+    bg: 'from-[#eff6ff] via-[#f8fbff] to-[#f1f5f9]',
+    orbA: 'bg-blue-200/55',
+    orbB: 'bg-sky-200/45',
+    ring: 'border-blue-200/80',
+    ink: 'text-slate-900',
+    accent: 'from-blue-600 to-indigo-600',
   },
 };
 
@@ -129,8 +129,8 @@ export const MediaCover: React.FC<MediaCoverProps> = ({
     const isContain = visual.imageFit === 'contain';
     return (
       <div
-        className={`relative w-full h-full overflow-hidden select-none ${
-          isContain ? 'bg-white flex items-center justify-center p-2' : 'bg-slate-100'
+        className={`relative w-full h-full overflow-hidden select-none bg-white ${
+          isContain ? 'flex items-center justify-center p-2.5' : ''
         }`}
       >
         <img
@@ -143,14 +143,11 @@ export const MediaCover: React.FC<MediaCoverProps> = ({
             isContain ? 'object-contain' : 'object-cover'
           }`}
         />
-        {!isContain && (
-          <div className="absolute inset-0 bg-gradient-to-tr from-sky-500/10 via-transparent to-purple-500/10 pointer-events-none" />
-        )}
       </div>
     );
   }
 
-  // Secondary Product Detail Gallery View: Frosted Digital License Card Preview
+  // Secondary Product Detail Gallery View: Bright Frosted Digital License Card Preview
   if (variantPreview === 'license') {
     return (
       <div
@@ -158,30 +155,30 @@ export const MediaCover: React.FC<MediaCoverProps> = ({
       >
         <div className={`absolute -top-12 -left-10 w-44 h-44 rounded-full blur-3xl ${style.orbA}`} />
         <div className={`absolute -bottom-12 -right-10 w-48 h-48 rounded-full blur-3xl ${style.orbB}`} />
-        <div className="relative w-full max-w-[280px] rounded-2xl bg-white/80 backdrop-blur-md border border-white shadow-[0_18px_40px_-14px_rgba(79,70,229,0.28)] p-5">
+        <div className="relative w-full max-w-[280px] rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_18px_40px_-16px_rgba(37,99,235,0.2)] p-5">
           <div className="flex items-center justify-between mb-5">
             <div
-              className={`w-10 h-10 rounded-xl bg-gradient-to-br ${style.accent} text-white flex items-center justify-center shadow-md`}
+              className={`w-10 h-10 rounded-xl bg-gradient-to-br ${style.accent} text-white flex items-center justify-center shadow-sm`}
             >
               <RenderIcon iconKey={visual.iconKey} className="w-5 h-5" />
             </div>
-            <span className="font-mono text-[11px] font-semibold tracking-wider text-indigo-600">
+            <span className="font-mono text-[11px] font-semibold tracking-wider text-blue-600">
               OFFICIAL KEY
             </span>
           </div>
           <div className="font-display text-lg font-bold text-slate-900 leading-tight">
             {visual.tagline}
           </div>
-          <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500 font-mono">
+          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-mono">
             <span>KST-••••-8421</span>
-            <span className="text-sky-600 font-semibold">VERIFIED</span>
+            <span className="text-blue-600 font-semibold">VERIFIED</span>
           </div>
         </div>
       </div>
     );
   }
 
-  // Third Product Detail Gallery View: Clean Technical Delivery Spec Card
+  // Third Product Detail Gallery View: Bright Technical Delivery Spec Card
   if (variantPreview === 'specs') {
     return (
       <div
@@ -189,7 +186,7 @@ export const MediaCover: React.FC<MediaCoverProps> = ({
       >
         <div className={`absolute top-0 right-0 w-44 h-44 rounded-full blur-3xl ${style.orbB}`} />
         <div className={`absolute bottom-0 left-0 w-44 h-44 rounded-full blur-3xl ${style.orbA}`} />
-        <div className="relative w-full max-w-[290px] rounded-2xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_34px_-12px_rgba(14,165,233,0.24)] p-5 space-y-3">
+        <div className="relative w-full max-w-[290px] rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_34px_-14px_rgba(37,99,235,0.18)] p-5 space-y-3">
           <div className="flex items-center gap-3">
             <div
               className={`w-9 h-9 rounded-lg bg-gradient-to-br ${style.accent} text-white flex items-center justify-center`}
@@ -201,18 +198,18 @@ export const MediaCover: React.FC<MediaCoverProps> = ({
               <div className="font-display text-sm font-bold text-slate-900">KS Tech Official Care</div>
             </div>
           </div>
-          <div className="space-y-2 pt-2 border-t border-slate-200/70 text-xs text-slate-600">
+          <div className="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
             <div className="flex justify-between">
               <span className="text-slate-500">Activation</span>
-              <span className="font-medium text-slate-900">Official & Private</span>
+              <span className="font-medium text-slate-900">Official &amp; Private</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Support</span>
-              <span className="font-medium text-slate-900">Yangon Team · Daily</span>
+              <span className="font-medium text-slate-900">Daily Support</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Warranty</span>
-              <span className="font-medium text-indigo-600">Full Term Covered</span>
+              <span className="font-medium text-blue-600">Full Term Covered</span>
             </div>
           </div>
         </div>
@@ -220,17 +217,16 @@ export const MediaCover: React.FC<MediaCoverProps> = ({
     );
   }
 
-  // Bespoke Studio Geometric Software Cover Artwork (for items without photo or fallback)
+  // Bespoke Bright Studio Geometric Software Cover Artwork (Fallback)
   return (
     <div
       className={`relative w-full h-full overflow-hidden bg-gradient-to-br ${style.bg} flex flex-col items-center justify-center p-4 select-none`}
     >
-      {/* Subtle geometric grid & neon prismatic ambient glow */}
       <div
-        className="absolute inset-0 opacity-[0.28]"
+        className="absolute inset-0 opacity-[0.4]"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgba(99, 102, 241, 0.25) 1px, transparent 0)',
+            'radial-gradient(circle at 1px 1px, rgba(37, 99, 235, 0.14) 1px, transparent 0)',
           backgroundSize: '18px 18px',
         }}
       />
@@ -241,14 +237,14 @@ export const MediaCover: React.FC<MediaCoverProps> = ({
         className={`absolute -bottom-10 -right-10 w-36 h-36 rounded-full blur-2xl ${style.orbB} transition-transform duration-500 group-hover:scale-125`}
       />
 
-      {/* Frosted 3D Glass Tile */}
+      {/* Crisp White Studio Tile */}
       <div
-        className={`relative z-10 flex flex-col items-center justify-center rounded-2xl bg-white/80 backdrop-blur-md border ${style.ring} shadow-[0_12px_28px_-10px_rgba(79,70,229,0.28)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03] ${
+        className={`relative z-10 flex flex-col items-center justify-center rounded-2xl bg-white/95 backdrop-blur-md border ${style.ring} shadow-[0_12px_28px_-12px_rgba(37,99,235,0.22)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03] ${
           size === 'detail' ? 'px-9 py-7' : 'px-5 py-3.5'
         }`}
       >
         <div
-          className={`flex items-center justify-center rounded-xl bg-gradient-to-br ${style.accent} text-white shadow-[0_6px_18px_-4px_rgba(79,70,229,0.5)] ${
+          className={`flex items-center justify-center rounded-xl bg-gradient-to-br ${style.accent} text-white shadow-[0_6px_16px_-4px_rgba(37,99,235,0.4)] ${
             size === 'detail' ? 'w-16 h-16 mb-3' : 'w-11 h-11 mb-2'
           }`}
         >

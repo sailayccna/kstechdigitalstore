@@ -7,6 +7,7 @@ import {
   Minus,
   Plus,
   ShoppingBag,
+  X,
   Zap,
 } from 'lucide-react';
 import type { ProductItem, ProductVariant } from '../data/catalog';
@@ -54,43 +55,56 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   return (
     <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 pt-6 pb-24 lg:pb-16">
-      {/* Breadcrumb Navigation */}
-      <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-600 mb-6">
+      {/* Top Back / Close Action Bar & Breadcrumb */}
+      <div className="flex items-center justify-between gap-3 mb-6">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={onBack}
+            className="btn-neon-outline inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shrink-0 cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span>Back</span>
+          </button>
+          <div className="hidden sm:flex items-center gap-2 text-xs sm:text-sm text-slate-500 min-w-0">
+            <span className="shrink-0">{product.category}</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-slate-900 font-semibold truncate">{product.name}</span>
+          </div>
+        </div>
+
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 font-semibold text-indigo-700 hover:text-sky-600 transition-colors cursor-pointer"
+          aria-label="Close product detail"
+          title="Close"
+          className="btn-neon-outline inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" />
-          All Products
+          <X className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
-        <span aria-hidden="true">/</span>
-        <span>{product.category}</span>
-        <span aria-hidden="true">/</span>
-        <span className="text-slate-900 font-medium truncate">{product.name}</span>
       </div>
 
       {/* Main Clean 2-Column Product Detail: Single Image Left + Title & Detail Content Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
-        {/* Left: Single Clean Product Image Only */}
+        {/* Left: Single Clean Product Image in Bright Studio Frame */}
         <div className="lg:col-span-5 lg:sticky lg:top-24">
-          <div className="rounded-3xl bg-white border border-slate-300/50 overflow-hidden shadow-[0_18px_46px_-20px_rgba(15,23,42,0.18)]">
-            <div className="aspect-[4/3] w-full">
+          <div className="rounded-3xl liquid-glass-panel overflow-hidden">
+            <div className="aspect-[4/3] w-full bg-white">
               <MediaCover visual={product.visual} alt={product.name} size="detail" />
             </div>
           </div>
         </div>
 
-        {/* Right: Title, Price & Clean Detail Content (No Select Plan) */}
+        {/* Right: Title, Price & Clean Detail Content */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="rounded-3xl bg-white border border-slate-300/50 p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(15,23,42,0.14)]">
+          <div className="rounded-3xl liquid-glass-panel p-6 sm:p-8">
             {/* Unboxed Metadata Line */}
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-              <span className="text-sky-700 font-semibold">{product.category}</span>
+              <span className="text-blue-600 font-semibold">{product.category}</span>
               <span aria-hidden="true">·</span>
               <span>{product.licenseType}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-emerald-700 font-semibold">
+              <span className="text-emerald-600 font-semibold">
                 {product.inStock ? 'In Stock' : 'Pre-order'}
               </span>
             </div>
@@ -102,7 +116,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
             {/* Price Display */}
             <div className="mt-4 pb-5 border-b border-slate-100 flex items-baseline">
-              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-black">
+              <span className="font-price text-3xl sm:text-4xl text-slate-900">
                 {formatMMK(activeVariant.price)}
               </span>
             </div>
@@ -112,7 +126,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               <div className="mt-5 pb-5 border-b border-slate-100">
                 <label
                   htmlFor={`plan-select-${product.id}`}
-                  className="block text-xs font-bold text-slate-900 mb-2.5"
+                  className="block text-xs font-bold text-slate-700 mb-2.5"
                 >
                   Choose Plan
                 </label>
@@ -124,16 +138,20 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                         id={`plan-select-${product.id}`}
                         value={activeVariant.id}
                         onChange={(e) => setSelectedVariantId(e.target.value)}
-                        className="w-full appearance-none rounded-xl border border-indigo-200/90 bg-gradient-to-b from-white to-sky-50/60 pl-4 pr-11 py-3.5 text-sm font-bold text-slate-900 shadow-[0_6px_16px_-10px_rgba(79,70,229,0.28)] focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-sky-400/35 transition-all cursor-pointer"
+                        className="w-full appearance-none rounded-xl border border-slate-200 bg-[#f8fafc] pl-4 pr-11 py-3.5 text-sm font-bold text-slate-900 shadow-xs focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all cursor-pointer"
                       >
                         {product.variants.map((variant) => (
-                          <option key={variant.id} value={variant.id}>
+                          <option
+                            key={variant.id}
+                            value={variant.id}
+                            className="bg-white text-slate-900"
+                          >
                             {variant.label} — {formatMMK(variant.price)}
                           </option>
                         ))}
                       </select>
                       <ChevronDown
-                        className="w-4 h-4 text-indigo-600 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
+                        className="w-4 h-4 text-blue-600 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
                         strokeWidth={2.4}
                       />
                     </div>
@@ -150,17 +168,25 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                           key={variant.id}
                           type="button"
                           onClick={() => setSelectedVariantId(variant.id)}
-                          className={`text-left px-4 py-3 rounded-xl cursor-pointer ${
+                          className={`text-left px-4 py-3 rounded-xl cursor-pointer transition-all ${
                             isSelected
-                              ? 'btn-neon-chip btn-neon-chip-active'
-                              : 'btn-neon-chip text-slate-700'
+                              ? 'bg-blue-50/90 border border-blue-500 ring-2 ring-blue-500/15 shadow-xs'
+                              : 'bg-[#f8fafc] border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-display text-sm font-bold">
+                            <span
+                              className={`font-display text-sm font-bold ${
+                                isSelected ? 'text-blue-700' : 'text-slate-900'
+                              }`}
+                            >
                               {variant.label}
                             </span>
-                            <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-black">
+                            <span
+                              className={`font-price text-xs sm:text-sm ${
+                                isSelected ? 'text-blue-700' : 'text-slate-900'
+                              }`}
+                            >
                               {formatMMK(variant.price)}
                             </span>
                           </div>
@@ -192,14 +218,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </div>
 
               {/* 5 Concise Product Details */}
-              <div className="pt-2 border-t border-slate-100">
+              <div className="pt-4 border-t border-slate-100">
                 <h2 className="font-display text-sm font-bold text-slate-900 mb-3">
                   Product Details
                 </h2>
                 <ul className="space-y-2">
                   {product.highlights.slice(0, 5).map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -207,14 +233,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </div>
             </div>
 
-            {/* Quantity + 3D Neon Glow Primary & Secondary CTAs */}
+            {/* Quantity + Primary & Secondary CTAs */}
             <div className="mt-7 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              <div className="inline-flex items-center justify-between sm:justify-start rounded-xl border border-slate-200 bg-slate-50 p-1 shrink-0">
+              <div className="inline-flex items-center justify-between sm:justify-start rounded-xl border border-slate-200 bg-[#f8fafc] p-1 shrink-0">
                 <button
                   type="button"
                   aria-label="Decrease quantity"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-10 h-10 rounded-lg flex items-center justify-center text-slate-700 hover:bg-white hover:text-indigo-700 transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-xs transition-all cursor-pointer"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -225,7 +251,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                  className="w-10 h-10 rounded-lg flex items-center justify-center text-slate-700 hover:bg-white hover:text-indigo-700 transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-xs transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -263,12 +289,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       </div>
 
       {/* Smaller Compact Related Products Row */}
-      <section className="mt-12 pt-8 border-t border-slate-300/60">
+      <section className="mt-12 pt-8 border-t border-slate-200/80">
         <div className="mb-4">
           <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900">
             Related Products
           </h2>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             More official licenses and creative tools from KS Tech Digital Store
           </p>
         </div>
@@ -286,11 +312,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </div>
       </section>
 
-      {/* Compact Mobile Sticky Buy Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-xl border-t border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.18)]">
+      {/* Compact Mobile Sticky White Glass Buy Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 liquid-glass-header border-t border-slate-200 border-b-0 px-4 py-2.5 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="text-[11px] text-slate-500 truncate">{product.name}</div>
-          <div className="font-mono tabular-nums text-base font-bold text-black">
+          <div className="font-price text-base text-slate-900">
             {formatMMK(totalPrice)}
           </div>
         </div>
